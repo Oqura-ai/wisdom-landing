@@ -19,7 +19,7 @@ const todayIso = () => iso(new Date());
 
 type Day = { date: Date; key: string; open: boolean; past: boolean };
 
-/** WEEKS x 7 days from this week's Monday, column by column; weekdays from today on are open. */
+/** WEEKS x 7 days from this week's Monday, column by column; every day from today on is open. */
 function daysFrom(today: string): Day[] {
   const [y, m, d] = today.split('-').map(Number);
   const monday = d - ((new Date(y, m - 1, d).getDay() + 6) % 7);
@@ -27,7 +27,7 @@ function daysFrom(today: string): Day[] {
     const date = new Date(y, m - 1, monday + k);
     const key = iso(date);
     const past = key < today;
-    return { date, key, past, open: !past && k % 7 < 5 };
+    return { date, key, past, open: !past };
   });
 }
 
@@ -76,7 +76,7 @@ function Identicon({ login }: { login: string }) {
 }
 
 /**
- * "Talk to us": the next twelve weeks as a contribution graph. Hover a weekday to read it; click it and
+ * "Talk to us": the next twelve weeks as a contribution graph. Hover a day to read it; click it and
  * the booking page opens on that day (Cal.com and Calendly both read ?date and ?month).
  */
 export function Talk() {
@@ -171,7 +171,7 @@ export function Talk() {
               );
             })}
             <span className="tkey">
-              <i className="c" /> weekend <i className="c" data-open="" /> open
+              <i className="c" data-past="" /> past <i className="c" data-open="" /> open
             </span>
           </div>
         </div>
