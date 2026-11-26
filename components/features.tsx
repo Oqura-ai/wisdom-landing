@@ -1,11 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { HEAT, WEEKS } from '@/lib/board';
-import { CHECKS, FEATURES, INSTALL, TREE } from '@/lib/content';
+import { CHECKS, FEATURES, TREE } from '@/lib/content';
 import { CLIP_ASPECT, startClips } from '@/lib/feature-clips';
 import { motionAllowed, scrollBehavior, STACKED } from '@/lib/motion';
-import { Command } from './copy-button';
 
 const N = FEATURES.length;
 /** A feature without a clip stays this long before the walk moves on. */
@@ -143,7 +141,6 @@ export function Features() {
   };
 
   let commit = -1;
-  const lit = Math.round(((cur + 1) / N) * WEEKS);
 
   return (
     <section
@@ -175,6 +172,18 @@ export function Features() {
                       <span />
                       <span className="msg">
                         branch <b>team-mode</b>
+                      </span>
+                    </li>
+                  );
+                if (row.kind === 'head')
+                  return (
+                    <li key={k} className="row h" onClick={skip}>
+                      <span className="g">
+                        <i />
+                      </span>
+                      <span className="hash">HEAD</span>
+                      <span className="msg">
+                        your turn <span className="ref">(HEAD -&gt; main)</span>
                       </span>
                     </li>
                   );
@@ -218,17 +227,11 @@ export function Features() {
                       <i />
                     </span>
                     <span className="hash">{row.hash}</span>
-                    <span className="msg">
-                      {row.msg}
-                      {row.ref && <span style={{ opacity: 0.6 }}> ({row.ref})</span>}
-                    </span>
+                    <span className="msg">{row.msg}</span>
                   </li>
                 );
               })}
             </ol>
-            <button className="skip" type="button" aria-label="Skip features" onClick={skip}>
-              skip
-            </button>
           </div>
           <div className="panel">
             {FEATURES.map((f, i) => (
@@ -265,25 +268,13 @@ export function Features() {
                     ))}
                   </ul>
                 )}
-                {f.extra === 'install' && (
-                  <div className="install">
-                    <Command text={INSTALL} />
-                    <Command text="wisdom connect" />
-                  </div>
-                )}
               </article>
             ))}
           </div>
         </div>
-        <div
-          className="heat"
-          aria-hidden="true"
-          style={{ gridTemplateColumns: `repeat(${WEEKS},minmax(0,1fr))` }}
-        >
-          {HEAT.map((l, k) => (
-            <i key={k} data-l={l} className={Math.floor(k / 3) < lit ? 'lit' : undefined} />
-          ))}
-        </div>
+        <button className="skip" type="button" aria-label="Skip features" onClick={skip}>
+          skip
+        </button>
       </div>
     </section>
   );

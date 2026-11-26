@@ -64,10 +64,11 @@ export const YEARS: Year[] = [
   year(4, false),
 ];
 
-/** The strip under the features: 3 rows of contributions that light up with progress. */
-export const HEAT: (1 | 2 | 3 | 4)[] = Array.from({ length: WEEKS * 3 }, (_, k) => {
-  const c = Math.floor(k / 3),
-    r = k % 3;
+/** The still strip above the footer: HEAT_ROWS rows of contributions, column by column. */
+export const HEAT_ROWS = 9;
+export const HEAT: (1 | 2 | 3 | 4)[] = Array.from({ length: WEEKS * HEAT_ROWS }, (_, k) => {
+  const c = Math.floor(k / HEAT_ROWS),
+    r = k % HEAT_ROWS;
   const v = rng(c * 131 + r * 977 + 5)();
   return v < 0.3 ? 1 : v < 0.6 ? 2 : v < 0.85 ? 3 : 4;
 });

@@ -227,7 +227,7 @@ main section,
 main article,
 .hero-in,
 .stage,
-.install,
+.steps,
 .cta {
   pointer-events: none;
 }
@@ -444,14 +444,23 @@ h1 em {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  gap: 8px;
   border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 14px;
+  padding: calc(10px * var(--z)) calc(16px * var(--z));
+  font-size: calc(14px * var(--z));
   border: 1px solid var(--line);
   background: var(--panel);
+  transition: border-color 0.25s;
 }
 .btn:hover {
-  border-color: var(--muted);
+  border-color: var(--g3);
+}
+.btn span {
+  color: var(--g3);
+  transition: transform 0.25s;
+}
+.btn:hover span {
+  transform: translateX(3px);
 }
 
 /* features: a short commit tree; scrolling walks it and shows one feature at a time */
@@ -476,55 +485,19 @@ h1 em {
   grid-template-columns: calc(440px * var(--f)) minmax(0, 1fr);
   gap: calc(56px * var(--f));
   align-items: center;
-  padding-bottom: 40px;
-}
-.heat {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(3, auto);
-  gap: 6px;
-  padding: 0 24px 14px;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #0008 45%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, #0008 45%, transparent 100%);
-}
-.heat i {
-  aspect-ratio: 1;
-  border-radius: 5px;
-  background: var(--g0);
-  opacity: 0.35;
-  transition:
-    opacity 0.6s ease,
-    background-color 0.6s ease;
-}
-.heat i.lit[data-l='1'] {
-  background: var(--g1);
-  opacity: 0.7;
-}
-.heat i.lit[data-l='2'] {
-  background: var(--g2);
-  opacity: 0.7;
-}
-.heat i.lit[data-l='3'] {
-  background: var(--g3);
-  opacity: 0.7;
-}
-.heat i.lit[data-l='4'] {
-  background: var(--g4);
-  opacity: 0.7;
 }
 .side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
+/* skip: bottom center of the pinned area, clear of the tree and the feature */
 .skip {
-  margin: calc(28px * var(--f)) 0 0 calc(44px * var(--f));
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(28px * var(--f));
+  transform: translateX(-50%);
   font: inherit;
   font-size: calc(13px * var(--f));
   color: var(--muted);
@@ -690,6 +663,21 @@ h1 em {
   background: var(--team);
   box-shadow: 0 0 0 4px #a371f733;
 }
+.row.h {
+  cursor: pointer;
+}
+.row.h:hover {
+  color: var(--muted);
+}
+.row.h .hash {
+  color: var(--head);
+}
+.row.h .g i {
+  border-color: #39c5cf88;
+}
+.row .ref {
+  opacity: 0.6;
+}
 .row.x {
   font-size: calc(12px * var(--f));
 }
@@ -785,7 +773,7 @@ h1 em {
 }
 .checks li {
   display: grid;
-  grid-template-columns: calc(30px * var(--f)) 1fr;
+  grid-template-columns: calc(44px * var(--f)) 1fr;
   color: #d0d7de;
   font-size: calc(17px * var(--f));
   font-weight: 500;
@@ -796,11 +784,6 @@ h1 em {
 }
 .checks li b {
   color: var(--fg);
-}
-.install {
-  display: grid;
-  gap: 10px;
-  justify-items: start;
 }
 @media (max-width: 860px) {
   .features {
@@ -816,7 +799,6 @@ h1 em {
     height: auto;
     padding: 24px 16px 0;
   }
-  .heat,
   .skip {
     display: none;
   }
@@ -863,6 +845,392 @@ h1 em {
   .feat p,
   .checks li {
     font-size: 15.5px;
+  }
+}
+
+/* HEAD: the tip of the features' tree, centered: the commands to start, and team mode's one more */
+.start {
+  padding: 0 0 calc(40px * var(--z));
+  text-align: center;
+}
+.start .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.headref {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10px * var(--z));
+  margin: 0 0 calc(18px * var(--z));
+  font-size: calc(13px * var(--z));
+  color: var(--head);
+}
+.headref i {
+  width: calc(12px * var(--z));
+  height: calc(12px * var(--z));
+  border-radius: 50%;
+  border: 2px solid var(--head);
+  box-shadow: 0 0 0 4px #39c5cf26;
+}
+.start h2 {
+  font-size: calc(clamp(30px, 3.6vw, 52px) * var(--z));
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  margin: 0 0 calc(14px * var(--z));
+}
+.start h2 em {
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--g4);
+}
+.start p {
+  color: #d0d7de;
+  font-size: calc(17px * var(--z));
+  font-weight: 500;
+  margin: 0 0 calc(28px * var(--z));
+}
+/* one column, so every command is as wide as the longest and the copy buttons line up */
+.steps {
+  display: grid;
+  gap: calc(10px * var(--z));
+  max-width: 100%;
+}
+.steps .cmd {
+  display: flex;
+  justify-content: space-between;
+}
+.steps .t .p {
+  color: var(--team);
+}
+.branch {
+  margin-top: calc(14px * var(--z));
+  font-size: calc(13px * var(--z));
+  color: var(--muted);
+}
+.branch b {
+  color: var(--team);
+  font-weight: 500;
+}
+.start p.after {
+  margin: calc(14px * var(--z)) 0 0;
+  font-size: calc(14px * var(--z));
+  color: var(--muted);
+}
+.after code {
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* the contribution strip above the footer: still; only its middle row is fully there, and it fades
+   out slowly toward the top and the bottom */
+.heat {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-auto-flow: column;
+  gap: calc(6px * var(--z));
+  margin-top: calc(80px * var(--z));
+  padding: 0 calc(24px * var(--z));
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #0000002e 22%,
+    #000 50%,
+    #0000002e 78%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #0000002e 22%,
+    #000 50%,
+    #0000002e 78%,
+    transparent
+  );
+}
+.heat i {
+  aspect-ratio: 1;
+  border-radius: calc(5px * var(--z));
+  opacity: 0.7;
+}
+.heat i[data-l='1'] {
+  background: var(--g1);
+}
+.heat i[data-l='2'] {
+  background: var(--g2);
+}
+.heat i[data-l='3'] {
+  background: var(--g3);
+}
+.heat i[data-l='4'] {
+  background: var(--g4);
+}
+@media (max-width: 600px) {
+  .heat {
+    gap: 3px;
+    padding: 0 8px;
+  }
+  .heat i {
+    border-radius: 2px;
+  }
+}
+
+/* features -> HEAD: as the pinned features scroll away they zoom out and fade, and HEAD zooms in from
+   a little smaller, so the two read as one move. The features shrink toward their bottom edge and drift
+   down as they go, toward HEAD, so no empty band opens between them. Scroll-driven: it follows the scroll exactly, no JS.
+   --features is the features section's view timeline; its "exit" starts the moment the pin lets go.
+   Phones, reduced motion and browsers without scroll timelines get the plain layout. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    .features {
+      view-timeline: --features block;
+    }
+    .pinin {
+      transform-origin: 50% 100%;
+      animation: zoom-away linear both;
+      animation-timeline: --features;
+      animation-range: exit 0% exit 45%;
+    }
+    .skip {
+      animation: fade-away linear both;
+      animation-timeline: --features;
+      animation-range: exit 0% exit 12%;
+    }
+    .start .wrap {
+      animation: zoom-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes zoom-away {
+  to {
+    opacity: 0;
+    transform: translateY(14vh) scale(0.86);
+  }
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* talk to us: the next twelve weeks as a contribution graph, beside the words like a feature */
+.talk {
+  --c: calc(30px * var(--z));
+  padding: calc(120px * var(--z)) 0 calc(48px * var(--z));
+}
+.talk .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(56px * var(--z));
+  align-items: center;
+}
+.tgraph {
+  pointer-events: auto;
+}
+.tside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.talk h2 {
+  font-size: calc(clamp(26px, 2.8vw, 40px) * var(--z));
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0 0 calc(12px * var(--z));
+}
+.talk h2 em {
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--g4);
+}
+.talk p {
+  color: #d0d7de;
+  font-size: calc(17px * var(--z));
+  font-weight: 500;
+  line-height: 1.7;
+  max-width: 44ch;
+  margin: 0 0 calc(24px * var(--z));
+}
+.talk p.tday {
+  font-size: calc(13px * var(--z));
+  color: var(--muted);
+  margin-bottom: calc(14px * var(--z));
+}
+.tday b {
+  color: var(--fg);
+  font-weight: 600;
+}
+/* the people you'll talk to, signed like commit authors: identicon, name, role and login */
+.tfounders {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 calc(28px * var(--z));
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14px * var(--z)) calc(28px * var(--z));
+}
+.tfounders a {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--z));
+  text-decoration: none;
+}
+.tavatar {
+  flex: none;
+  width: calc(40px * var(--z));
+  height: calc(40px * var(--z));
+  border-radius: calc(8px * var(--z));
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.25s;
+}
+.tfounders a:hover .tavatar {
+  box-shadow: 0 0 0 1px var(--g3);
+}
+.tfounders span {
+  display: grid;
+  line-height: 1.35;
+  text-align: left;
+}
+.tfounders b {
+  font-size: calc(14px * var(--z));
+  font-weight: 600;
+  color: var(--fg);
+}
+.tfounders small {
+  font-size: calc(12px * var(--z));
+  color: var(--muted);
+}
+/* the graph sits in a bordered panel, like GitHub's contribution box and the clips' windows */
+.tpanel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel2);
+  padding: calc(18px * var(--z)) calc(22px * var(--z)) calc(16px * var(--z));
+  box-shadow: 0 40px 100px -40px #000;
+}
+.thead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: calc(12px * var(--z));
+  color: var(--faint);
+  padding-bottom: calc(14px * var(--z));
+  margin-bottom: calc(14px * var(--z));
+  border-bottom: 1px solid var(--line2);
+}
+.thead b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.tgraph {
+  display: grid;
+  grid-template-columns: auto repeat(12, var(--c));
+  grid-template-rows: auto repeat(7, var(--c)) auto;
+  gap: calc(5px * var(--z));
+  font-size: calc(12px * var(--z));
+  color: var(--faint);
+}
+.tmonth {
+  grid-row: 1;
+  padding-bottom: 2px;
+}
+.tdow {
+  grid-column: 1;
+  align-self: center;
+  padding-right: calc(8px * var(--z));
+}
+.tgraph .c {
+  display: block;
+  border-radius: calc(5px * var(--z));
+  background: var(--line2);
+  opacity: 0.7;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+.tgraph .c[data-past] {
+  opacity: 0.25;
+}
+.tgraph .c[data-open] {
+  background: var(--g1);
+  opacity: 1;
+  cursor: pointer;
+}
+.tgraph .c[data-today] {
+  outline: 1px solid var(--faint);
+  outline-offset: -1px;
+}
+.tgraph a.c:hover {
+  background: var(--g4);
+  box-shadow: 0 0 0 calc(3px * var(--z)) #39d35326;
+}
+.tkey {
+  grid-row: 9;
+  grid-column: 2 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: calc(8px * var(--z));
+}
+.tgraph .tkey .c {
+  width: calc(11px * var(--z));
+  height: calc(11px * var(--z));
+  border-radius: 3px;
+  cursor: default !important;
+}
+.tkey i + i,
+.tkey i[data-open] {
+  margin-left: 8px;
+}
+@media (max-width: 860px) {
+  .talk {
+    padding-top: 40px;
+  }
+  .talk .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .tgraph {
+    grid-template-columns: auto repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+  }
+  .tgraph > .c {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 700px) {
+  .tside {
+    align-items: center;
+    text-align: center;
+  }
+  .talk p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tfounders {
+    display: grid;
+    justify-content: center;
+  }
+  .tpanel {
+    padding: 14px 12px 12px;
   }
 }
 
@@ -1039,9 +1407,6 @@ footer {
   .checks {
     justify-content: center;
     text-align: left;
-  }
-  .install {
-    justify-items: center;
   }
   .fcols {
     text-align: center;

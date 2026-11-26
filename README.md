@@ -70,6 +70,7 @@ components/
   board.tsx               the hero board: cells, --k, dimming on scroll, click to light a cell
   hero-film.tsx           the MP4 under a plain video bar (play, progress, time, full screen); plays only on screen
   features.tsx            the commit tree and features: scroll, wheel and keys step; clips; skip; auto-advance
+  talk.tsx                "Talk to us": the next 12 weeks as a contribution graph; a day opens the booking page on it
   footer.tsx              links, wordmark, social icons
   footer-bot.tsx          the bot's eyes follow the pointer
   copy-button.tsx         a shell command with a copy button

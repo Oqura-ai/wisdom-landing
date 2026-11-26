@@ -89,7 +89,7 @@ test('phones get a static page: poster with native controls, flat board, every f
   expect(await page.locator('.board').evaluate((b) => getComputedStyle(b).transform)).not.toContain(
     'matrix3d',
   );
-  await expect(page.locator('.feat.on')).toHaveCount(9);
+  await expect(page.locator('.feat.on')).toHaveCount(8);
 });
 
 test('reduced motion: nothing plays on its own', async ({ browser }) => {

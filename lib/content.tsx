@@ -3,7 +3,19 @@ import type { ReactNode } from 'react';
 export const LINKS = {
   github: 'https://github.com/Oqura-ai/wisdom',
   docs: 'https://oqura-ai.github.io/wisdom-docs',
+  org: 'https://github.com/Oqura-ai',
+  npm: 'https://www.npmjs.com/package/@oqura/wisdom',
+  linkedin: 'https://www.linkedin.com/company/oqura-ai/',
+  youtube: 'https://www.youtube.com/watch?v=m9UEGSE04fQ',
+  /** The booking page, e.g. https://cal.com/you/talk. Empty: the "Talk to us" section is left out of production. */
+  talk: 'https://cal.com/swaraj-biswal-tqg9a2/talk-to-us',
 };
+
+/** Who "Talk to us" talks to: name, GitHub login, role. Avatars are identicons drawn from the login. */
+export const FOUNDERS: [name: string, github: string, role: string][] = [
+  ['Swaraj Biswal', 'SWARAJ-42', 'co-founder'],
+  ['Swadhin Biswal', 'swadhin505', 'co-founder'],
+];
 
 export const INSTALL = 'npm install -g @oqura/wisdom';
 
@@ -13,11 +25,15 @@ export const WALKTHROUGH = {
   poster: '/film/wisdom-walkthrough-poster.jpg',
 };
 
-/** The commit tree beside the features. Commits light up one by one; fork and merge are drawn, not stepped. */
+/**
+ * The commit tree beside the features. Commits light up one by one; fork and merge are drawn, not stepped.
+ * HEAD is the tip, not a feature: it leads to the "your turn" section after the features.
+ */
 export type TreeRow =
-  | { kind: 'commit'; hash: string; msg: string; team?: boolean; ref?: string }
+  | { kind: 'commit'; hash: string; msg: string; team?: boolean }
   | { kind: 'fork' }
-  | { kind: 'merge'; hash: string };
+  | { kind: 'merge'; hash: string }
+  | { kind: 'head' };
 
 export const TREE: TreeRow[] = [
   { kind: 'commit', hash: 'a41c0de', msg: 'feat: record the session behind the work' },
@@ -29,8 +45,8 @@ export const TREE: TreeRow[] = [
   { kind: 'commit', hash: 'd18f6a3', msg: 'feat(team): PRs bring the evidence', team: true },
   { kind: 'commit', hash: 'be4410c', msg: 'feat(team): reviewers ask the record', team: true },
   { kind: 'merge', hash: '3d7e1b0' },
-  { kind: 'commit', hash: 'e5a9f02', msg: 'chore: keep it yours' },
-  { kind: 'commit', hash: 'HEAD', msg: 'your turn', ref: 'HEAD -> main' },
+  { kind: 'commit', hash: 'e5a9f02', msg: "feat: yours first, then your team's" },
+  { kind: 'head' },
 ];
 
 export type Feature = {
@@ -40,7 +56,7 @@ export type Feature = {
   body?: ReactNode;
   /** A part of the film, in script time: [from, to]. */
   clip?: [number, number];
-  extra?: 'checks' | 'install';
+  extra?: 'checks';
 };
 
 /** One feature per commit, in the tree's order. */
@@ -91,7 +107,7 @@ export const FEATURES: Feature[] = [
     accent: 'the step that wrote it.',
     body: (
       <>
-        Commit one <code>wisdom-team.json</code>. From then on each commit is matched, line by line,
+        Commit one <code>wisdom-team.yaml</code>. From then on each commit is matched, line by line,
         to the recorded step that made it, with a short checked guide.
       </>
     ),
@@ -111,52 +127,56 @@ export const FEATURES: Feature[] = [
     body: 'A reviewer fetches the sessions and asks their own agent about any line. It answers with evidence.',
     clip: [67.0, 81.0],
   },
-  { title: 'On your machine.', accent: 'In your git.', extra: 'checks' },
-  { title: 'Keep the work.', accent: 'Keep the why.', extra: 'install' },
+  { title: 'Yours by default.', accent: "Your team's when you want.", extra: 'checks' },
 ];
 
 export const CHECKS: [strong: string, rest: string][] = [
-  ['Recorded locally.', 'Nothing leaves unless you share or push it.'],
-  ['Kept as it happened.', 'Never cut or reworded.'],
-  ['Secrets checked', 'before anything travels. Logins never do.'],
+  ['Local by default.', 'Nothing leaves your machine until you share or push it.'],
+  [
+    'Team mode shares through your own git.',
+    'Sessions and records go to your remote as hidden refs.',
+  ],
+  ['The work behind every commit and PR.', 'Teammates fetch the sessions and read why it changed.'],
+  ['Secrets redacted', 'before anything is pushed. Logins never travel.'],
   ['No Wisdom server.', 'Open source.'],
 ];
 
+/** Footer columns. Every link goes to a page that exists; the docs links to their exact page. */
 export const FOOTER_LINKS: [heading: string, links: [label: string, href: string][]][] = [
   [
     'Product',
     [
-      ['Walkthrough', '#top'],
-      ['Team mode', `${LINKS.docs}`],
+      ['Walkthrough', LINKS.youtube],
+      ['Install', '#start'],
       ['Changelog', `${LINKS.github}/releases`],
-      ['Roadmap', '#'],
+      ['Roadmap', `${LINKS.github}/blob/main/docs/roadmap.md`],
     ],
   ],
   [
     'Docs',
     [
-      ['Getting started', LINKS.docs],
-      ['Usage', LINKS.docs],
-      ['Team mode', LINKS.docs],
-      ['Limitations', LINKS.docs],
+      ['Quick start', `${LINKS.docs}/getting-started/quick-start/`],
+      ['Team mode', `${LINKS.docs}/guides/share-with-your-team/`],
+      ['CLI reference', `${LINKS.docs}/reference/cli/`],
+      ['Privacy', `${LINKS.docs}/concepts/privacy/`],
     ],
   ],
   [
     'Community',
     [
       ['GitHub', LINKS.github],
-      ['Discussions', `${LINKS.github}/discussions`],
-      ['Contributing', LINKS.github],
-      ['Security', `${LINKS.github}/security`],
+      ['Issues', `${LINKS.github}/issues`],
+      ['Contributing', `${LINKS.github}/blob/main/CONTRIBUTING.md`],
+      ['License', `${LINKS.github}/blob/main/LICENSE`],
     ],
   ],
   [
     'Oqura',
     [
-      ['About', '#'],
-      ['Blog', '#'],
-      ['Contact', '#'],
-      ['Privacy', '#'],
+      ['Talk to us', '#talk'],
+      ['LinkedIn', LINKS.linkedin],
+      ['YouTube', LINKS.youtube],
+      ['All projects', LINKS.org],
     ],
   ],
 ];
