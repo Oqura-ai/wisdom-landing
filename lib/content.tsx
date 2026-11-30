@@ -155,6 +155,16 @@ export const FEATURES: Feature[] = [
 /** What a company asks before rolling Wisdom out; each answer from the docs (team.md, usage.md, installation.md). */
 export const FAQS: [question: string, answer: ReactNode][] = [
   [
+    "Isn't this just another local coding-agent observability tool?",
+    <>
+      No. Observability tools trace an agent&apos;s calls for a dashboard. Wisdom records the whole
+      session and ties each line of a commit to the step that wrote it. Agents read that record
+      too: the next session, or a reviewer&apos;s own agent, opens the exact steps behind a
+      change. With your team, the record travels with the code through git, so a pull request
+      arrives with its why.
+    </>,
+  ],
+  [
     'Where is our data stored? Does anything go to a Wisdom server?',
     <>
       There is no Wisdom server. Each recording stays in the project&apos;s <code>.wisdom/</code>{' '}
