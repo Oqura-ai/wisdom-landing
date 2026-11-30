@@ -64,9 +64,13 @@ export const YEARS: Year[] = [
   year(4, false),
 ];
 
-/** The still strip above the footer: HEAT_ROWS rows of contributions, column by column. */
-export const HEAT_ROWS = 9;
-export const HEAT: (1 | 2 | 3 | 4)[] = Array.from({ length: WEEKS * HEAT_ROWS }, (_, k) => {
+/**
+ * The still strip above the footer: HEAT_COLS x HEAT_ROWS contributions, column by column. Fewer and
+ * bigger than the board's weeks, so it reads calm; the columns share the page width.
+ */
+export const HEAT_COLS = 32;
+export const HEAT_ROWS = 5;
+export const HEAT: (1 | 2 | 3 | 4)[] = Array.from({ length: HEAT_COLS * HEAT_ROWS }, (_, k) => {
   const c = Math.floor(k / HEAT_ROWS),
     r = k % HEAT_ROWS;
   const v = rng(c * 131 + r * 977 + 5)();

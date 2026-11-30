@@ -1,12 +1,13 @@
 ﻿import { Board } from '@/components/board';
-import { Command } from '@/components/copy-button';
+import { Faq } from '@/components/faq';
 import { Features } from '@/components/features';
 import { Footer } from '@/components/footer';
 import { HeroFilm } from '@/components/hero-film';
+import { SetupPrompt } from '@/components/setup-prompt';
 import { Talk } from '@/components/talk';
 import { ToTop } from '@/components/to-top';
-import { HEAT, HEAT_ROWS, WEEKS } from '@/lib/board';
-import { INSTALL, LINKS } from '@/lib/content';
+import { HEAT, HEAT_COLS, HEAT_ROWS } from '@/lib/board';
+import { GITHUB_ICON, LINKS, SETUP_PROMPT } from '@/lib/content';
 
 export default function Home() {
   return (
@@ -29,8 +30,16 @@ export default function Home() {
             <a href={LINKS.docs} target="_blank" rel="noopener noreferrer">
               docs
             </a>
-            <a href={LINKS.github} target="_blank" rel="noopener noreferrer">
-              github
+            <a
+              className="gh"
+              href={LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={GITHUB_ICON} />
+              </svg>
             </a>
           </nav>
         </div>
@@ -47,7 +56,9 @@ export default function Home() {
                 Wisdom records every agent session and ties each commit to the session that made it.
               </p>
               <div className="cta">
-                <Command text={INSTALL} />
+                <a className="btn go" href="#start">
+                  Get started <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
             </div>
             <HeroFilm />
@@ -62,25 +73,23 @@ export default function Home() {
               <i aria-hidden="true" /> HEAD -&gt; main
             </p>
             <h2 id="start-title">
-              Keep the work. <em>Keep the why.</em>
+              Start setting up with your <em>favourite coding agent.</em>
             </h2>
-            <p>Install it, connect a project, and use your agent as usual.</p>
-            <div className="steps">
-              <Command text={INSTALL} />
-              <Command text="wisdom connect" />
-              <span className="branch">
-                with your <b>team</b>
-              </span>
-              <span className="t">
-                <Command text="wisdom team init" />
-              </span>
-            </div>
+            <SetupPrompt text={SETUP_PROMPT} />
             <p className="after">
-              It writes <code>wisdom-team.yaml</code>. Commit and push it once, and each teammate
-              runs <code>wisdom connect</code>.
+              Want to set it up yourself?{' '}
+              <a
+                href={`${LINKS.docs}/getting-started/quick-start/`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read the docs
+              </a>
             </p>
           </div>
         </section>
+
+        <Faq />
 
         {/* always in dev, so it can be seen; in production only once there is a booking link */}
         {(LINKS.talk || process.env.NODE_ENV !== 'production') && <Talk />}
@@ -91,7 +100,7 @@ export default function Home() {
         className="heat"
         aria-hidden="true"
         style={{
-          gridTemplateColumns: `repeat(${WEEKS},minmax(0,1fr))`,
+          gridTemplateColumns: `repeat(${HEAT_COLS},minmax(0,1fr))`,
           gridTemplateRows: `repeat(${HEAT_ROWS},auto)`,
         }}
       >

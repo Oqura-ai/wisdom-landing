@@ -110,6 +110,38 @@ button {
 .nav nav a:hover {
   color: var(--fg);
 }
+.nav nav {
+  align-items: center;
+}
+.nav nav a.gh {
+  display: inline-flex;
+}
+.nav nav a.gh svg {
+  width: calc(20px * var(--z));
+  height: calc(20px * var(--z));
+  fill: currentColor;
+}
+/* the hero's "Get started": a green button down to the setup section */
+.btn.go {
+  font-size: calc(15px * var(--z));
+  font-weight: 600;
+  padding: calc(12px * var(--z)) calc(22px * var(--z));
+  color: var(--bg);
+  background: var(--g4);
+  border-color: var(--g4);
+}
+.btn.go:hover {
+  filter: brightness(1.1);
+  border-color: var(--g4);
+}
+.btn.go span {
+  color: var(--bg);
+}
+.start p.after a {
+  color: var(--g4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* hero: the commit graph lives behind everything, darker, still explorable */
 .hero {
@@ -463,16 +495,14 @@ h1 em {
   transform: translateX(3px);
 }
 
-/* features: a short commit tree; scrolling walks it and shows one feature at a time */
+/* features: a short commit tree beside one feature at a time, a slideshow on its own clock; one
+   screen tall, and the page holds still a moment when it lines up under the nav */
 .features {
   --s: 0.9;
   --f: calc(var(--s) * var(--z));
   position: relative;
-  height: calc(var(--n, 9) * 60vh + 100vh);
 }
 .pin {
-  position: sticky;
-  top: var(--nav);
   height: calc(100vh - var(--nav));
   overflow: hidden;
 }
@@ -491,29 +521,39 @@ h1 em {
   flex-direction: column;
   align-items: flex-start;
 }
-/* skip: bottom center of the pinned area, clear of the tree and the feature */
-.skip {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: calc(28px * var(--f));
-  transform: translateX(-50%);
+/* prev / next under the tree: step the slideshow by hand */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--f));
+  margin-top: calc(22px * var(--f));
+  padding-left: calc(6px * var(--f));
+}
+.stepper .step {
   font: inherit;
   font-size: calc(13px * var(--f));
   color: var(--muted);
-  background: transparent;
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: calc(6px * var(--f)) calc(18px * var(--f));
+  border-radius: 6px;
+  padding: calc(6px * var(--f)) calc(14px * var(--f));
   cursor: pointer;
+  pointer-events: auto;
   transition:
-    color 0.25s,
-    border-color 0.25s;
+    color 0.2s,
+    border-color 0.2s;
 }
-.skip:hover,
-.skip:focus-visible {
+.stepper .step:hover,
+.stepper .step:focus-visible {
   color: var(--fg);
   border-color: var(--muted);
+}
+.stepper .count {
+  min-width: 4ch;
+  text-align: center;
+  font-size: calc(12px * var(--f));
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .totop {
   position: fixed;
@@ -810,10 +850,8 @@ h1 em {
     height: auto;
     padding: 24px 16px 0;
   }
-  .skip {
-    display: none;
-  }
-  .tree {
+  .tree,
+  .stepper {
     display: none;
   }
   .panel {
@@ -861,6 +899,7 @@ h1 em {
 
 /* HEAD: the tip of the features' tree, centered: the commands to start, and team mode's one more */
 .start {
+  scroll-margin-top: calc(var(--nav) + 24px);
   padding: 0 0 calc(40px * var(--z));
   text-align: center;
 }
@@ -924,6 +963,72 @@ h1 em {
   color: var(--team);
   font-weight: 500;
 }
+/* setup: the supported agents in a row, then one button that copies the (unseen) setup prompt */
+.setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(22px * var(--z));
+  max-width: 100%;
+}
+.agents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(10px * var(--z));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agents li {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10px * var(--z));
+  padding: calc(10px * var(--z)) calc(18px * var(--z)) calc(10px * var(--z)) calc(12px * var(--z));
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: calc(15px * var(--z));
+  color: var(--fg);
+  pointer-events: auto;
+}
+.agents img {
+  width: calc(28px * var(--z));
+  height: calc(28px * var(--z));
+  object-fit: contain;
+}
+.setup-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10px * var(--z));
+  padding: calc(13px * var(--z)) calc(26px * var(--z));
+  font: inherit;
+  font-size: calc(15px * var(--z));
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--g4);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter 0.15s;
+}
+.setup-copy:hover {
+  filter: brightness(1.1);
+}
+.setup-copy:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .start h2 em {
+    white-space: normal;
+  }
+}
+.start p.after b.tm {
+  color: var(--team);
+  font-weight: 500;
+}
 .start p.after {
   margin: calc(14px * var(--z)) 0 0;
   font-size: calc(14px * var(--z));
@@ -944,7 +1049,7 @@ h1 em {
   z-index: 1;
   display: grid;
   grid-auto-flow: column;
-  gap: calc(6px * var(--z));
+  gap: calc(10px * var(--z));
   margin-top: calc(80px * var(--z));
   padding: 0 calc(24px * var(--z));
   pointer-events: none;
@@ -967,7 +1072,7 @@ h1 em {
 }
 .heat i {
   aspect-ratio: 1;
-  border-radius: calc(5px * var(--z));
+  border-radius: calc(8px * var(--z));
   opacity: 0.7;
 }
 .heat i[data-l='1'] {
@@ -984,11 +1089,11 @@ h1 em {
 }
 @media (max-width: 600px) {
   .heat {
-    gap: 3px;
+    gap: 4px;
     padding: 0 8px;
   }
   .heat i {
-    border-radius: 2px;
+    border-radius: 3px;
   }
 }
 
@@ -1008,11 +1113,6 @@ h1 em {
       animation-timeline: --features;
       animation-range: exit 0% exit 45%;
     }
-    .skip {
-      animation: fade-away linear both;
-      animation-timeline: --features;
-      animation-range: exit 0% exit 12%;
-    }
     .start .wrap {
       animation: zoom-in linear both;
       animation-timeline: view();
@@ -1026,12 +1126,6 @@ h1 em {
     transform: translateY(14vh) scale(0.86);
   }
 }
-@keyframes fade-away {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
 @keyframes zoom-in {
   from {
     opacity: 0;
@@ -1040,6 +1134,97 @@ h1 em {
 }
 
 /* talk to us: the next twelve weeks as a contribution graph, beside the words like a feature */
+/* FAQ: questions a company asks, one open at a time by choice (native details) */
+.faq {
+  padding: calc(120px * var(--z)) 0 0;
+}
+.faq .wrap {
+  max-width: calc(860px * var(--z));
+}
+.faq h2 {
+  font-size: calc(clamp(26px, 2.8vw, 40px) * var(--z));
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0 0 calc(28px * var(--z));
+  text-align: center;
+}
+.faq h2 em {
+  font-style: normal;
+  color: var(--g4);
+}
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+  pointer-events: auto;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16px * var(--z));
+  padding: calc(20px * var(--z)) calc(4px * var(--z));
+  font-size: calc(17px * var(--z));
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+  pointer-events: auto;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:hover {
+  color: var(--g4);
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--g4);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.faq summary svg {
+  flex: none;
+  width: calc(16px * var(--z));
+  height: calc(16px * var(--z));
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+.faq details p {
+  margin: 0;
+  padding: 0 calc(36px * var(--z)) calc(22px * var(--z)) calc(4px * var(--z));
+  font-size: calc(15.5px * var(--z));
+  line-height: 1.7;
+  color: #d0d7de;
+}
+.faq details code,
+.faq-more code {
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 0.92em;
+}
+.faq-more {
+  margin: calc(24px * var(--z)) 0 0;
+  text-align: center;
+  font-size: calc(14px * var(--z));
+  color: var(--muted);
+}
+.faq-more a {
+  color: var(--g4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .talk {
   --c: calc(30px * var(--z));
   padding: calc(120px * var(--z)) 0 calc(48px * var(--z));

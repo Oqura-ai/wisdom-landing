@@ -19,6 +19,28 @@ export const FOUNDERS: [name: string, github: string, role: string][] = [
 
 export const INSTALL = 'npm install -g @oqura/wisdom';
 
+/** GitHub's mark, a 24x24 path: in the nav and the footer. */
+export const GITHUB_ICON =
+  'M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z';
+
+/**
+ * What a person pastes into their agent (Claude Code, Codex or Pi) to set Wisdom up; copied, not shown. Kept to install, connect and check, from the
+ * docs' quick start; everything that trusts, shares or pushes stays the person's own decision.
+ */
+export const SETUP_PROMPT = `Set up Wisdom (${LINKS.github}) to record my coding-agent sessions in this project. Docs: ${LINKS.docs}
+
+1. Check that \`node --version\` is 24 or newer. If it isn't, stop and tell me.
+2. Install the official package globally: \`npm install -g @oqura/wisdom\`. Use exactly that name, and never npx. If it needs sudo or admin rights, stop and ask me. On Windows PowerShell with scripts blocked, use npm.cmd and wisdom.cmd.
+3. Run \`wisdom --version\`, then run \`wisdom connect\` in the project's top folder (the git root).
+4. Run \`wisdom doctor\` and \`git status\`. Git should show no new tracked files.
+5. Tell me what doctor reported. Then remind me to restart my agent (claude, codex or pi) in the project's top folder, because recording starts with the next session. For Codex, I trust the project and approve Wisdom's hooks in /hooks myself. For Pi, I trust the project when it asks.
+
+Rules:
+- Run only the commands above. Don't edit hooks, harness settings or wisdom.yaml by hand.
+- Don't read, print, copy or commit anything in .wisdom/. It holds my transcripts and logins.
+- Don't run \`wisdom team init\`, \`wisdom team trust\`, \`wisdom team sync on\` or \`--trust-all-hooks\`, and don't commit or push. Those decisions are mine.
+- If a step fails, stop and show me the error. Don't work around it.`;
+
 /** The hero walkthrough: the film rendered to MP4 (see README, "The film"). */
 export const WALKTHROUGH = {
   src: '/film/wisdom-walkthrough.mp4',
@@ -128,6 +150,53 @@ export const FEATURES: Feature[] = [
     clip: [67.0, 81.0],
   },
   { title: 'Yours by default.', accent: "Your team's when you want.", extra: 'checks' },
+];
+
+/** What a company asks before rolling Wisdom out; each answer from the docs (team.md, usage.md, installation.md). */
+export const FAQS: [question: string, answer: ReactNode][] = [
+  [
+    'Where is our data stored? Does anything go to a Wisdom server?',
+    <>
+      There is no Wisdom server. Each recording stays in the project&apos;s <code>.wisdom/</code>{' '}
+      folder on the machine that made it, kept out of git. In team mode, sessions and commit records
+      travel only through your own git remote, as hidden refs next to your code.
+    </>,
+  ],
+  [
+    'What happens to secrets and logins in agent transcripts?',
+    <>
+      Every session is checked for secrets before it leaves a machine, and redacted in the copy that
+      is pushed or shared; the local recording is never changed. Harness logins never travel: they
+      stay in each person&apos;s own folder and are never pushed.
+    </>,
+  ],
+  [
+    'Is our code sent to an AI model?',
+    <>
+      Only for commit guides, and only through each person&apos;s own Claude Code, with a low-cost
+      model by default. The team file sets the model, and <code>wisdom guide off</code> has
+      Wisdom write the guide from the record with no model at all. Recording and reading use no
+      model.
+    </>,
+  ],
+  [
+    'Can a shared team file run commands on our machines?',
+    <>
+      Not until each person allows it. <code>wisdom team trust</code> shows every command in{' '}
+      <code>wisdom-team.yaml</code> and keeps a hash of its exact text on that machine only. If the
+      text changes, the command is untrusted again. Without a terminal to ask in, nothing is
+      trusted.
+    </>,
+  ],
+  [
+    'Does it hold up with squash merges, rebases and CI?',
+    <>
+      Yes. Amends, rebases, GitHub squash and rebase merges, and filter-repo keep their links to
+      the original commits. In CI, <code>wisdom check --range</code> confirms each agent commit
+      carries its record, and a relink job links what GitHub makes at a merge. Wisdom never blocks
+      an agent, a commit or a push.
+    </>,
+  ],
 ];
 
 export const CHECKS: [strong: string, rest: string][] = [
