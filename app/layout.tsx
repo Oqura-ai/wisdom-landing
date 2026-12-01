@@ -14,7 +14,7 @@ const jetbrains = JetBrains_Mono({
 const mona = Mona_Sans({ subsets: ['latin'], variable: '--font-mona', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Wisdom — collaboration in the agentic era',
+  title: 'Wisdom',
   description:
     'Wisdom records every agent session and ties each commit to the session that made it.',
 };
