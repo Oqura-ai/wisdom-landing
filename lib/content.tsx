@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 
 export const LINKS = {
-  github: 'https://github.com/Oqura-ai/wisdom',
-  docs: 'https://oqura-ai.github.io/wisdom-docs',
-  org: 'https://github.com/Oqura-ai',
+  github: 'https://github.com/wisdomlayer/wisdom',
+  docs: 'https://wisdomlayer.github.io/wisdom-docs',
+  org: 'https://github.com/wisdomlayer',
   npm: 'https://www.npmjs.com/package/@oqura/wisdom',
-  linkedin: 'https://www.linkedin.com/company/oqura-ai/',
   youtube: 'https://www.youtube.com/watch?v=m9UEGSE04fQ',
   /** The booking page, e.g. https://cal.com/you/talk. Empty: the "Talk to us" section is left out of production. */
   talk: 'https://cal.com/swaraj-biswal-tqg9a2/talk-to-us',
@@ -250,10 +249,9 @@ export const FOOTER_LINKS: [heading: string, links: [label: string, href: string
     ],
   ],
   [
-    'Oqura',
+    'Company',
     [
       ['Talk to us', '#talk'],
-      ['LinkedIn', LINKS.linkedin],
       ['YouTube', LINKS.youtube],
       ['All projects', LINKS.org],
     ],

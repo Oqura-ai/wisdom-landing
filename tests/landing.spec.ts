@@ -27,8 +27,8 @@ test('the nav links to the docs and GitHub, nothing else', async ({ page }) => {
   await page.goto('/');
   const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
   await expect(links).toHaveCount(2);
-  await expect(links.nth(0)).toHaveAttribute('href', 'https://oqura-ai.github.io/wisdom-docs');
-  await expect(links.nth(1)).toHaveAttribute('href', 'https://github.com/Oqura-ai/wisdom');
+  await expect(links.nth(0)).toHaveAttribute('href', 'https://wisdomlayer.github.io/wisdom-docs');
+  await expect(links.nth(1)).toHaveAttribute('href', 'https://github.com/wisdomlayer/wisdom');
 });
 
 test('the walkthrough is an MP4 that plays muted and stays paused once paused, and seeks', async ({

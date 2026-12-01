@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="Wisdom">
+  <title>Wisdom</title>
+  <rect width="120" height="120" fill="#0d1117"/>
+  <!-- empty cells -->
+  <g fill="#161b22">
+    <rect x="38" y="38" width="12" height="12" rx="3"/>
+    <rect x="54" y="38" width="12" height="12" rx="3"/>
+    <rect x="70" y="38" width="12" height="12" rx="3"/>
+    <rect x="38" y="54" width="12" height="12" rx="3"/>
+    <rect x="70" y="54" width="12" height="12" rx="3"/>
+    <rect x="22" y="70" width="12" height="12" rx="3"/>
+    <rect x="54" y="70" width="12" height="12" rx="3"/>
+    <rect x="86" y="70" width="12" height="12" rx="3"/>
+  </g>
+  <!-- the W -->
+  <rect x="22" y="38" width="12" height="12" rx="3" fill="#006d32"/>
+  <rect x="86" y="38" width="12" height="12" rx="3" fill="#39d353"/>
+  <rect x="22" y="54" width="12" height="12" rx="3" fill="#39d353"/>
+  <rect x="54" y="54" width="12" height="12" rx="3" fill="#006d32"/>
+  <rect x="86" y="54" width="12" height="12" rx="3" fill="#006d32"/>
+  <rect x="38" y="70" width="12" height="12" rx="3" fill="#39d353"/>
+  <rect x="70" y="70" width="12" height="12" rx="3" fill="#39d353"/>
+</svg>
