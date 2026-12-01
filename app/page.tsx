@@ -17,12 +17,9 @@ export default function Home() {
         <div className="wrap">
           <a className="logo" href="#top">
             <i aria-hidden="true">
-              <b />
-              <b />
-              <b />
-              <b />
-              <b />
-              <b />
+              {Array.from({ length: 15 }, (_, n) => (
+                <b key={n} />
+              ))}
             </i>
             wisdom
           </a>
